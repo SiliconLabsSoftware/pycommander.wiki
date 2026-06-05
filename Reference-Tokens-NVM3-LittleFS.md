@@ -33,7 +33,7 @@ Read tokens from the device or from file(s).
 ### `write(tokenfiles=[], tokens=[], tokengroup=None, tokendefs=None, securerange=None, **kwargs)`
 Write tokens to the device. `tokens` values are hex strings.
 
-> [[Target-Class|`Target.writeManufacturingTokens()` / `writeStaticTokens()`]] wrap `tokens write` for Series 1/2 and Series 3 respectively.
+> [`Target.writeManufacturingTokens()` / `writeStaticTokens()`](Target-Class) wrap `tokens write` for Series 1/2 and Series 3 respectively.
 
 ---
 

@@ -2,10 +2,10 @@
 
 PyCommander's Python API is layered. From lowest to highest level:
 
-1. **[[Commander-Class|`Commander`]]** — a 1:1 mirror of the Simplicity Commander CLI. Each command suite is a sub-object and each method returns the raw command output as a `dict` (as if you had run the CLI with `--json`).
-2. **[[Adapter-Class|`Adapter`]]** — task-oriented helpers for *Silicon Labs adapters* (kit/debugger).
-3. **[[Target-Class|`Target`]]** — task-oriented helpers for the *target device* (MCU/SoC).
-4. **[[AEM-and-Energy-Measurement|`AemStream`]]** — a Pythonic, unbounded stream of energy measurements.
+1. **[`Commander`](Commander-Class)** — a 1:1 mirror of the Simplicity Commander CLI. Each command suite is a sub-object and each method returns the raw command output as a `dict` (as if you had run the CLI with `--json`).
+2. **[`Adapter`](Adapter-Class)** — task-oriented helpers for *Silicon Labs adapters* (kit/debugger).
+3. **[`Target`](Target-Class)** — task-oriented helpers for the *target device* (MCU/SoC).
+4. **[`AemStream`](AEM-and-Energy-Measurement)** — a Pythonic, unbounded stream of energy measurements.
 
 All four are importable straight from the flavor-aware top-level package:
 

@@ -62,7 +62,7 @@ Log AEM measurements as time-series data to a file. `outfile` (`.csv`/`.txt`) an
 - `pretrigger_ms` — capture this many ms before the trigger.
 - `header=False` → `--noheader`. `calibrate=True` calibrates first.
 
-> For open-ended streaming without a fixed duration, use [[AEM-and-Energy-Measurement|`AemStream`]].
+> For open-ended streaming without a fixed duration, use [`AemStream`](AEM-and-Energy-Measurement).
 
 ### `measure(windowlength_ms=None, calibrate=False, **kwargs)`
 Measure the average current over a time window (default 100 ms).
@@ -74,7 +74,7 @@ Analyze AEM data, either from a live measurement or from `file`.
 - `cluster` → `--cluster` (Bayesian blocks); `cluster_filename` saves cluster results.
 - `find_period` → `--findperiod` (needs at least 5 captured periods).
 
-> [[Adapter-Class|`Adapter.analyzeEnergyUsage()`]] wraps this and returns a typed `AemAnalysisResult`.
+> [`Adapter.analyzeEnergyUsage()`](Adapter-Class) wraps this and returns a typed `AemAnalysisResult`.
 
 ---
 
@@ -85,7 +85,7 @@ VCOM configuration (Silicon Labs adapters only).
 ### `config(baudrate=None, handshake=None, store=False, **kwargs)`
 Configure adapter-board VCOM. `handshake`: `none`, `rtscts`, or `aux`. `store=True` persists the settings on the adapter.
 
-> [[Adapter-Class|`Adapter.setVcomConfig()`]] provides a typed wrapper using the `VcomHandshake` enum.
+> [`Adapter.setVcomConfig()`](Adapter-Class) provides a typed wrapper using the `VcomHandshake` enum.
 
 ---
 
@@ -102,4 +102,4 @@ Get the CTUNE value from DI, board and token.
 ### `set(value_hex_string, **kwargs)`
 Set the CTUNE token to `value_hex_string` (hex form, bytes).
 
-> [[Target-Class|`Target.getCTUNE()` / `Target.setCTUNE()`]] wrap these and return/accept typed values.
+> [`Target.getCTUNE()` / `Target.setCTUNE()`](Target-Class) wrap these and return/accept typed values.

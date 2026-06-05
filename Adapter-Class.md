@@ -17,7 +17,7 @@ adapter.setVcomConfig(115200, VcomHandshake.RTSCTS, store=True)
 
 `Adapter` takes the shared connection/debug parameters (see [[Python-API-Overview]]) plus two composition parameters:
 
-- When you construct a flavor `Adapter` (`from pycommander import Adapter`), a `Commander` is created for you and exposed as `adapter._commander`. If you pass `target_device`, a [[Target-Class|`Target`]] is also created and attached as **`adapter.target`**.
+- When you construct a flavor `Adapter` (`from pycommander import Adapter`), a `Commander` is created for you and exposed as `adapter._commander`. If you pass `target_device`, a [`Target`](Target-Class) is also created and attached as **`adapter.target`**.
 - The underlying `AdapterBase` additionally accepts an existing `commander=` and/or `target=` for advanced composition (e.g. to share a logging-enabled `Commander`):
 
 ```python
@@ -82,11 +82,11 @@ print(result.clustering.unique_states)
 print(result.signal_characteristics.min_current_ma, result.signal_characteristics.max_current_ma)
 ```
 
-For continuous, open-ended capture rather than a fixed-window analysis, use [[AEM-and-Energy-Measurement|`AemStream`]].
+For continuous, open-ended capture rather than a fixed-window analysis, use [`AemStream`](AEM-and-Energy-Measurement).
 
 ## Reaching the target and the raw CLI
 
-- **`adapter.target`** — the attached [[Target-Class|`Target`]] (present when `target_device` was provided). Use it for flashing, CTUNE, security, etc.
+- **`adapter.target`** — the attached [`Target`](Target-Class) (present when `target_device` was provided). Use it for flashing, CTUNE, security, etc.
 - The underlying `Commander` is available for anything the helpers don't cover; see [[Commander-Class]].
 
 ```python
@@ -106,4 +106,4 @@ The `Adapter` class focuses on tasks that involve the **adapter hardware itself*
 - Setting the adapter's VCOM configuration
 - Analyzing the target device's energy usage
 
-Tasks involving the **device** (flashing, erasing, security, …) live on [[Target-Class|`Target`]], which works with any supported debug adapter.
+Tasks involving the **device** (flashing, erasing, security, …) live on [`Target`](Target-Class), which works with any supported debug adapter.

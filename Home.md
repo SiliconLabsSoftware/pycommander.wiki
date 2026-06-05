@@ -36,10 +36,10 @@ adapter.target.flashApplication(filenames=[Path("firmware.hex")])
 
 PyCommander exposes four primary classes. They build on top of each other, from a thin CLI mirror up to task-oriented helpers:
 
-- **[[Commander-Class|Commander]]** — a low-level, 1:1 mirror of the Simplicity Commander CLI. Each CLI command suite is a sub-object (`commander.flash`, `commander.device`, …) and every method returns the command output as a `dict`.
-- **[[Adapter-Class|Adapter]]** — a high-level interface for *Silicon Labs adapters* (kits/debuggers): adapter info, firmware upgrade, supply voltage, VCOM, and energy analysis.
-- **[[Target-Class|Target]]** — a high-level interface for the *target device* (the MCU/SoC): flashing, erasing, CTUNE, security, key provisioning, region configuration, and more.
-- **[[AEM-and-Energy-Measurement|AemStream]]** — a Pythonic, unbounded stream of Advanced Energy Monitor measurements.
+- **[Commander](Commander-Class)** — a low-level, 1:1 mirror of the Simplicity Commander CLI. Each CLI command suite is a sub-object (`commander.flash`, `commander.device`, …) and every method returns the command output as a `dict`.
+- **[Adapter](Adapter-Class)** — a high-level interface for *Silicon Labs adapters* (kits/debuggers): adapter info, firmware upgrade, supply voltage, VCOM, and energy analysis.
+- **[Target](Target-Class)** — a high-level interface for the *target device* (the MCU/SoC): flashing, erasing, CTUNE, security, key provisioning, region configuration, and more.
+- **[AemStream](AEM-and-Energy-Measurement)** — a Pythonic, unbounded stream of Advanced Energy Monitor measurements.
 
 Returned data is exposed through typed dataclasses in [[Data-Types]].
 

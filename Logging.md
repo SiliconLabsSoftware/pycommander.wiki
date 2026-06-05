@@ -13,7 +13,7 @@ from pycommander import Commander
 commander = Commander(serial_number="440055955", log_file_path=Path("pycommander.log"))
 ```
 
-Because the [[Adapter-Class|`Adapter`]] and [[Target-Class|`Target`]] classes run through a `Commander`, the cleanest way to enable logging for high-level workflows is to build a logging-enabled `Commander` first and attach it:
+Because the [`Adapter`](Adapter-Class) and [`Target`](Target-Class) classes run through a `Commander`, the cleanest way to enable logging for high-level workflows is to build a logging-enabled `Commander` first and attach it:
 
 ```python
 from pathlib import Path
@@ -43,7 +43,7 @@ Each line is prefixed with a timestamp in `YYYY-MM-DD HH:MM:SS.ffffff` format:
 - The log file is **appended** to, never truncated — so a single file can accumulate history across many runs.
 - Entries are written as commands execute, which makes the log useful even if your script crashes partway through.
 - If the log file cannot be written, an exception is raised describing the problem; pick a path your process can write to.
-- Logging is independent of [[Error-Handling|exceptions]]: failures are both logged *and* raised.
+- Logging is independent of [exceptions](Error-Handling): failures are both logged *and* raised.
 
 ## Tip: per-run log files
 

@@ -1,6 +1,6 @@
 # Data Types
 
-The high-level API ([[Adapter-Class]], [[Target-Class]], [[Commander-Class]], [[AEM-and-Energy-Measurement|`AemStream`]]) returns typed values defined in **`pycommander_core.types`**. Exceptions live in `pycommander_core.errors` (see [[Error-Handling]]).
+The high-level API ([Adapter](Adapter-Class), [Target](Target-Class), [Commander](Commander-Class), [`AemStream`](AEM-and-Energy-Measurement)) returns typed values defined in **`pycommander_core.types`**. Exceptions live in `pycommander_core.errors` (see [[Error-Handling]]).
 
 ```python
 from pycommander_core.types import (
@@ -219,7 +219,7 @@ Returned by `Target.checkSeFirmwareUpgrade()`.
 ## Energy measurement (AEM)
 
 ### `AemMeasurement`
-Yielded by [[AEM-and-Energy-Measurement|`AemStream`]] iteration.
+Yielded by [`AemStream`](AEM-and-Energy-Measurement) iteration.
 
 | Field | Type | Notes |
 | --- | --- | --- |

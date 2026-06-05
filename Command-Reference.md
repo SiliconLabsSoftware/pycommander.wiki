@@ -1,6 +1,6 @@
 # Command Reference
 
-This is the reference for the low-level [[Commander-Class|`Commander`]] command suites. Each suite is an attribute on a `Commander` instance (`commander.flash`, `commander.device`, …), and each method maps to a Simplicity Commander CLI command. **Every method returns the parsed-JSON output as a `dict`** (equivalent to running the CLI with `--json`).
+This is the reference for the low-level [`Commander`](Commander-Class) command suites. Each suite is an attribute on a `Commander` instance (`commander.flash`, `commander.device`, …), and each method maps to a Simplicity Commander CLI command. **Every method returns the parsed-JSON output as a `dict`** (equivalent to running the CLI with `--json`).
 
 ```python
 from pycommander import Commander

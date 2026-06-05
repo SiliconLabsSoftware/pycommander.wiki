@@ -7,7 +7,7 @@ The **Advanced Energy Monitor (AEM)** measures the current and voltage delivered
 
 > AEM is only available on **Silicon Labs adapters**; it does not work with generic J-Link adapters.
 
-There is also the raw [[Reference-Adapter-AEM-VCOM|`commander.aem`]] suite (`calibrate`, `dump`, `measure`, `analyze`) if you want the underlying commands.
+There is also the raw [`commander.aem`](Reference-Adapter-AEM-VCOM) suite (`calibrate`, `dump`, `measure`, `analyze`) if you want the underlying commands.
 
 ---
 
@@ -74,7 +74,7 @@ aem_stream.close()
 
 ## Fixed-window analysis with `analyzeEnergyUsage`
 
-When you want a structured summary rather than a raw stream, use [[Adapter-Class|`Adapter.analyzeEnergyUsage()`]]:
+When you want a structured summary rather than a raw stream, use [`Adapter.analyzeEnergyUsage()`](Adapter-Class):
 
 ```python
 from pycommander import Adapter
@@ -112,6 +112,6 @@ The return value is an [`AemAnalysisResult`](Data-Types); its nested dataclasses
 | Goal | Use |
 | --- | --- |
 | Watch power live / capture for an indefinite time | `AemStream` |
-| Log time-series to a CSV/TXT file | [[Reference-Adapter-AEM-VCOM|`commander.aem.dump`]] |
-| Get a single average current reading | [[Reference-Adapter-AEM-VCOM|`commander.aem.measure`]] |
+| Log time-series to a CSV/TXT file | [`commander.aem.dump`](Reference-Adapter-AEM-VCOM) |
+| Get a single average current reading | [`commander.aem.measure`](Reference-Adapter-AEM-VCOM) |
 | Profile states / periodicity over a fixed window | `Adapter.analyzeEnergyUsage()` |

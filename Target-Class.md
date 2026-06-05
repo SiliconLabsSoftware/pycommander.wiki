@@ -22,7 +22,7 @@ Target(part_number: str, commander: CommanderBase)
 - `part_number` — the device part number (e.g. `"EFR32MG24"`); applied as `--device` to the underlying commands.
 - `commander` — a `Commander`/`CommanderBase` providing the connection.
 
-When you build an [[Adapter-Class|`Adapter`]] with a `target_device`, a `Target` is created automatically and attached as `adapter.target`.
+When you build an [`Adapter`](Adapter-Class) with a `target_device`, a `Target` is created automatically and attached as `adapter.target`.
 
 > **Return conventions.** Look-ups return a typed dataclass (see [[Data-Types]]) or `None` on failure. Actions return `bool`. Methods that take file paths raise `FileNotFoundError` if a file is missing, and some raise `ValueError` for invalid arguments — all *before* Commander is invoked.
 
@@ -187,7 +187,7 @@ Write manufacturing tokens. **Series 1 and 2 only.** Token files must exist.
 ### `writeStaticTokens(tokenfiles=[], tokens=[], tokengroup=None, tokendefs=None, securerange=None) -> bool`
 Write static tokens. **Series 3 only.** (Same parameters; delegates to the same Commander operation.)
 
-For lower-level token read/erase/header operations, see the [[Reference-Tokens-NVM3-LittleFS|`tokens` command reference]].
+For lower-level token read/erase/header operations, see the [`tokens` command reference](Reference-Tokens-NVM3-LittleFS).
 
 ---
 

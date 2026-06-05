@@ -37,7 +37,7 @@ Pass exactly one of `serial_number`, `ip_address`, or `serial_port` to the const
 Two options: use `commander.runCommand("<cmd>", "<args>", json_formatted_output=False)` for an ad-hoc call (see [[Commander-Class]]), or check whether it's an interactive-only suite (`vuart`, `rtt`, `swo`) that is intentionally excluded.
 
 ### `aem dump` complains that it needs `outfile`/`duration`.
-The `Commander`-level `aem.dump` is stricter than the interactive CLI and requires both. For open-ended capture, use the [[AEM-and-Energy-Measurement|`AemStream`]] class instead.
+The `Commander`-level `aem.dump` is stricter than the interactive CLI and requires both. For open-ended capture, use the [`AemStream`](AEM-and-Energy-Measurement) class instead.
 
 ### My adapter-level call doesn't work on my probe.
 `Adapter`, `aem` and `vcom` features (info, voltage, VCOM, energy) require a **Silicon Labs adapter**. They are not available on generic J-Link adapters. `Target`/`device`/`flash` work with any supported debug adapter.
@@ -48,7 +48,7 @@ Synchronous commands time out after 300 seconds (`CommanderBase.default_timeout_
 ## Diagnostics
 
 ### How do I see exactly what commands ran?
-Enable [[Logging|logging]] by passing `log_file_path=Path("pycommander.log")` to the `Commander` constructor. Every invocation, timeout and failure is appended with a timestamp.
+Enable [logging](Logging) by passing `log_file_path=Path("pycommander.log")` to the `Commander` constructor. Every invocation, timeout and failure is appended with a timestamp.
 
 ### How do I check versions?
 `pycommander --version` from the shell, or `Commander().getVersion()` in Python (returns a [`CommanderVersionInfo`](Data-Types) with Simplicity Commander, J-Link, EMDLL, mbed TLS and Qt versions).

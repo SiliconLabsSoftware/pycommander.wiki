@@ -35,7 +35,7 @@ These parameters are shared across the API and described in [[Python-API-Overvie
 - Provide **at most one** of `serial_number` / `ip_address` / `serial_port` (more than one raises `ValueError`).
 - `target_device` applies `--device` to commands that take it.
 - `debug_*` map to Commander's debug options.
-- `log_file_path` enables per-invocation [[Logging|logging]].
+- `log_file_path` enables per-invocation [logging](Logging).
 - `executable_path` overrides the bundled Commander executable (must exist, or `FileNotFoundError` is raised).
 
 > The flavor packages set the CLI/GUI selection for you. If you instantiate `pycommander_core.commander_base.CommanderBase` directly, you must pass `cli=True`/`cli=False` (or an `executable_path`).
@@ -116,7 +116,7 @@ print(result.output)
 
 Not every CLI command is available on `Commander`. Commands designed for **interactive** CLI sessions are intentionally omitted — for example `vcom`, `vuart`, `rtt` and `swo` interactive flows. (A non-interactive `vcom config` *is* exposed; see [[Reference-Adapter-AEM-VCOM]].)
 
-Some methods are also **stricter** than their CLI counterparts because there is no interactive session to fall back on. For instance, `aem dump` requires `outfile` and `duration` to be provided. For flexible, open-ended AEM capture, use the [[AEM-and-Energy-Measurement|`AemStream`]] class instead.
+Some methods are also **stricter** than their CLI counterparts because there is no interactive session to fall back on. For instance, `aem dump` requires `outfile` and `duration` to be provided. For flexible, open-ended AEM capture, use the [`AemStream`](AEM-and-Energy-Measurement) class instead.
 
 For anything not surfaced by the typed API, fall back to `runCommand(...)`.
 
