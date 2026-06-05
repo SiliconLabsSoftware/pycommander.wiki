@@ -97,8 +97,7 @@ pycommander/
 ├── CODE_OF_CONDUCT.md
 ├── archives/                       # platform Commander archives used at release time
 ├── scripts/
-│   ├── run_tests.py                # discovers & runs all package test suites
-│   └── update_commander_archives.py# pulls Commander archives from Artifactory
+│   └── run_tests.py                # discovers & runs all package test suites
 ├── .github/workflows/
 │   ├── unittest-and-coverage.yml
 │   └── build-wheels-and-publish.yml
@@ -120,4 +119,4 @@ pycommander/
             └── commands/           # one module per CLI suite
 ```
 
-See [[Contributing-and-Development]] and [[Releasing]] for how these are tested and published.
+See [[Contributing-and-Development]] for how these are tested.

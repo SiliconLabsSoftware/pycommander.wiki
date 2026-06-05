@@ -1,6 +1,6 @@
 # Contributing & Development
 
-This page covers working on PyCommander itself: setting up a development environment, running the tests, and the layout of the monorepo. For how releases are built and published, see [[Releasing]].
+This page covers working on PyCommander itself: setting up a development environment, running the tests, and the layout of the monorepo.
 
 ## Repository
 
@@ -17,8 +17,7 @@ packages/
 ├── pycommander-gui/       # GUI flavor   (bundles commander,     `pycommander-gui`)
 └── pycommander-core/      # the framework (all real logic; no executable)
 scripts/
-├── run_tests.py
-└── update_commander_archives.py
+└── run_tests.py
 archives/                  # platform Commander archives used at release time
 ```
 
@@ -41,18 +40,10 @@ The core package depends on `pyyaml` and `platformdirs`.
 
 ### Providing Commander executables locally
 
-The flavor packages need a Simplicity Commander archive under their `_archive/` directory to actually run hardware commands. The `archives/` directory holds per-platform archives, and the convenience script copies the right ones into place:
+The flavor packages need a Simplicity Commander archive under their `_archive/` directory to actually run hardware commands. Place the platform-appropriate CLI and GUI archives into:
 
-```bash
-# Fetch the latest Commander archives into archives/, then copy the
-# platform-appropriate CLI and GUI archives into the flavor packages.
-./scripts/update_commander_archives.py --update-local-archives
-
-# Or pin a specific Commander version:
-./scripts/update_commander_archives.py --version 1.2.3 -l
-```
-
-`update_commander_archives.py` pulls archives from the Silicon Labs Artifactory repository. Without `--version`, it picks the highest available version number.
+- `packages/pycommander-cli/src/pycommander_cli/_archive/`
+- `packages/pycommander-gui/src/pycommander_gui/_archive/`
 
 > You can also point the API at a specific executable at runtime via `Commander(executable_path=...)`, which is handy for testing against a particular build without touching `_archive/`.
 
@@ -81,7 +72,7 @@ The test suites use mock runners/adapters/commanders (see `packages/pycommander-
 Two GitHub Actions workflows live in `.github/workflows/`:
 
 - **`unittest-and-coverage.yml`** — runs the test suites and produces a combined coverage report across Linux (x86_64 / aarch64), macOS (arm64) and Windows. Triggered manually (`workflow_dispatch`). It copies the correct Commander archives into the flavor packages before installing and testing.
-- **`build-wheels-and-publish.yml`** — builds platform-specific wheels and publishes to PyPI on a `v*.*.*` tag. See [[Releasing]].
+- **`build-wheels-and-publish.yml`** — builds platform-specific wheels and publishes to PyPI on a `v*.*.*` tag.
 
 ## Coding conventions
 
