@@ -47,7 +47,6 @@ Returned data is exposed through typed dataclasses in [[Data-Types]].
 
 ## Project facts
 
-- **Latest version:** 0.1.14
 - **Python:** 3.10 or newer
 - **Platforms:** macOS (arm64), Windows (x86), Linux (x86_64 / aarch64 / aarch32)
 - **External requirement:** SEGGER J-Link drivers (used by Simplicity Commander to talk to the adapter)

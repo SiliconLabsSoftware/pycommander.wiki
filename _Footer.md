@@ -1,1 +1,1 @@
-PyCommander 0.1.14 · [GitHub](https://github.com/SiliconLabsSoftware/pycommander) · [Simplicity Commander docs](https://docs.silabs.com/simplicity-commander/latest/simplicity-commander-start/) · Licensed under the Silicon Labs MSLA
+PyCommander · [GitHub](https://github.com/SiliconLabsSoftware/pycommander) · [Simplicity Commander docs](https://docs.silabs.com/simplicity-commander/latest/simplicity-commander-start/) · Licensed under the Silicon Labs MSLA
