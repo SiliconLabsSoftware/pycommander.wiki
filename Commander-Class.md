@@ -103,11 +103,12 @@ for a in commander.listAvailableAdapters(list_network_adapters=True):
 Escape hatch for commands the typed API doesn't expose. Arguments are forwarded straight to the Commander CLI.
 
 - With `json_formatted_output=True` (default), returns the parsed JSON `dict`.
-- With `json_formatted_output=False`, returns a `CommanderResult` namedtuple `(returncode, output)` with the raw text output.
+- With `json_formatted_output=False`, returns a `CommanderResult` namedtuple `(returncode, stdout, stderr)` with the raw text output.
 
 ```python
 result = commander.runCommand("rtt", "--help", json_formatted_output=False)
-print(result.output)
+print(result.stdout)
+print(result.stderr)
 ```
 
 `**kwargs` accepts the same per-call override keys as command methods (`serial_number`, `target_device`, `force`, `devicexml`, the `debug_*` keys, …).
@@ -122,4 +123,4 @@ For anything not surfaced by the typed API, fall back to `runCommand(...)`.
 
 ## Return-value shape
 
-Command methods return the parsed JSON `dict`. Most Commander commands include a top-level `success` boolean and a `result` object; the higher-level [[Adapter-Class]] and [[Target-Class]] helpers exist precisely to parse these into typed dataclasses for you. If a command produces non-JSON output, `_run` still returns a `dict` shaped like `{"success": True, "output": "..."}` (or `{"success": False, "error": "..."}` on failure).
+Command methods return the parsed JSON `dict`. Most Commander commands include a top-level `success` boolean and a `result` object; the higher-level [[Adapter-Class]] and [[Target-Class]] helpers exist precisely to parse these into typed dataclasses for you. If a command produces non-JSON output, `_run` still returns a `dict` shaped like `{"success": True, "output": "..."}` (or `{"success": False, "output": "...", "error": "..."}` on failure, where `error` carries the captured stderr).

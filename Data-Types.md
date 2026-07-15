@@ -277,6 +277,6 @@ Returned by `Adapter.analyzeEnergyUsage()`. Container for the four analyses (eac
 
 A few namedtuples model raw command results:
 
-- **`CommanderResult(returncode, output)`** — returned by `Commander.runCommand(..., json_formatted_output=False)`. Exported from the top-level package as `CommanderResult`.
+- **`CommanderResult(returncode, stdout, stderr)`** — returned by `Commander.runCommand(..., json_formatted_output=False)`. Exported from the top-level package as `CommanderResult`.
 - **`CommandResult(returncode, output)`** — internal result of a single command-suite call.
-- **`RunnerResult(returncode, output)`** — internal result from the subprocess `Runner`.
+- **`RunnerResult(returncode, stdout, stderr)`** — internal result from the subprocess `Runner`.
