@@ -24,7 +24,7 @@ PyCommander ships platform-specific wheels for:
 The recommended way to install PyCommander is through the **meta-package**, which gives you a clean experience and pulls in the right Simplicity Commander flavor for your system:
 
 ```bash
-pip install silabs-pycommander
+pip install "silabs-pycommander"
 ```
 
 By default this installs the **CLI** flavor of Simplicity Commander.
@@ -34,7 +34,7 @@ By default this installs the **CLI** flavor of Simplicity Commander.
 To additionally install the **GUI** version of Simplicity Commander, use the `gui` extra:
 
 ```bash
-pip install silabs-pycommander[gui]
+pip install "silabs-pycommander[gui]"
 ```
 
 This installs the GUI version *in addition to* the CLI version. You can then launch the graphical Simplicity Commander with:

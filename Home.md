@@ -5,7 +5,7 @@
 PyCommander can talk to Silicon Labs adapters — the Wireless Starter Kit (WSTK), Wireless Pro Kit (WPK) and the Simplicity Link Debugger — as well as generic J-Link adapters and probes. Silicon Labs adapters unlock extra conveniences (VCOM configuration, supply-voltage control, Advanced Energy Monitor, and more).
 
 ```bash
-pip install silabs-pycommander
+pip install "silabs-pycommander"
 ```
 
 ```python
