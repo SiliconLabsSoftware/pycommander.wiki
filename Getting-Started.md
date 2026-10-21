@@ -133,3 +133,4 @@ Learn more in [[Error-Handling]] and [[Logging]].
 - [[Python-API-Overview]] — the design of the API and the shared connection/debug options.
 - [[Command-Reference]] — look up any of the ~20 Commander command suites.
 - [[AEM-and-Energy-Measurement]] — stream and analyze energy data.
+- [[Console-Streams]] — capture SWO, RTT, VCOM, or VUART output from a target.

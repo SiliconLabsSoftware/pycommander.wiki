@@ -59,4 +59,4 @@ pycommander-gui
 ## When to use the CLI vs. the Python API
 
 - Use the **CLI** for one-off commands, shell scripts, and parity with existing Commander-based tooling.
-- Use the **[Python API](Python-API-Overview)** when you want typed return values, structured error handling, energy streaming, or to orchestrate multi-step flows across one or more kits.
+- Use the **[Python API](Python-API-Overview)** when you want typed return values, structured error handling, [[energy streaming|AEM-and-Energy-Measurement]], [[console capture|Console-Streams]], or to orchestrate multi-step flows across one or more kits.

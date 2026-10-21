@@ -115,7 +115,7 @@ print(result.stderr)
 
 ## Limitations vs. the CLI
 
-Not every CLI command is available on `Commander`. Commands designed for **interactive** CLI sessions are intentionally omitted — for example `vcom`, `vuart`, `rtt` and `swo` interactive flows. (A non-interactive `vcom config` *is* exposed; see [[Reference-Adapter-AEM-VCOM]].)
+Not every CLI command is available as a `Commander` method. Interactive `vcom`, `vuart`, `rtt`, and `swo` capture flows are exposed as read-only [[Console-Streams]] instead. The non-interactive `vcom config` method remains available; see [[Reference-Adapter-AEM-VCOM]].
 
 Some methods are also **stricter** than their CLI counterparts because there is no interactive session to fall back on. For instance, `aem dump` requires `outfile` and `duration` to be provided. For flexible, open-ended AEM capture, use the [`AemStream`](AEM-and-Energy-Measurement) class instead.
 

@@ -34,7 +34,7 @@ Not necessarily. For [[Adapter-Class]]/[[Target-Class]] **look-ups**, `None` mea
 Pass exactly one of `serial_number`, `ip_address`, or `serial_port` to the constructor. Passing more than one raises `ValueError`. You can also override per-call via `**kwargs`. See [[Python-API-Overview]].
 
 ### The command I need isn't in the typed API.
-Two options: use `commander.runCommand("<cmd>", "<args>", json_formatted_output=False)` for an ad-hoc call (see [[Commander-Class]]), or check whether it's an interactive-only suite (`vuart`, `rtt`, `swo`) that is intentionally excluded.
+Use `commander.runCommand("<cmd>", "<args>", json_formatted_output=False)` for an ad-hoc call (see [[Commander-Class]]). For continuous `vuart`, `rtt`, `swo`, or `vcom` capture, use the matching [[console stream class|Console-Streams]].
 
 ### `aem dump` complains that it needs `outfile`/`duration`.
 The `Commander`-level `aem.dump` is stricter than the interactive CLI and requires both. For open-ended capture, use the [`AemStream`](AEM-and-Energy-Measurement) class instead.

@@ -55,7 +55,11 @@ The high-level helpers validate arguments **before** invoking Commander, so some
 
 - **`ValueError`** — e.g. passing more than one of `serial_number`/`ip_address`/`serial_port`; an invalid `VcomHandshake`; an empty range/region list where one is required; an out-of-range region index; an invalid TrustZone string; an out-of-range code version.
 - **`FileNotFoundError`** — e.g. flashing or writing from a file path that does not exist, or pointing `executable_path` at a missing executable.
-- **`RuntimeError`** — e.g. attempting to write a public signing/command key when one already exists in OTP; reopening an already-open `AemStream`.
+- **`RuntimeError`** — e.g. attempting to write a public signing/command key when one already exists in OTP; reopening an already-open `AemStream` or console stream, or iterating a console stream before opening it.
+
+## Console-stream errors
+
+During [[console capture|Console-Streams]], an `ERROR:` line in Commander's status output also raises `RuntimeError`. Console streams yield device output separately from these status messages.
 
 ## The `success` flag vs. exceptions
 

@@ -1,16 +1,20 @@
 # Python API Overview
 
-PyCommander's Python API is layered. From lowest to highest level:
+PyCommander's Python API includes a command layer, task-oriented helpers, and live streams:
 
-1. **[`Commander`](Commander-Class)** — a 1:1 mirror of the Simplicity Commander CLI. Each command suite is a sub-object and each method returns the raw command output as a `dict` (as if you had run the CLI with `--json`).
+1. **[`Commander`](Commander-Class)** — a low-level wrapper for supported Simplicity Commander commands. Command suites are sub-objects; command methods return output as a `dict` (as if you had run the CLI with `--json`).
 2. **[`Adapter`](Adapter-Class)** — task-oriented helpers for *Silicon Labs adapters* (kit/debugger).
 3. **[`Target`](Target-Class)** — task-oriented helpers for the *target device* (MCU/SoC).
 4. **[`AemStream`](AEM-and-Energy-Measurement)** — a Pythonic, unbounded stream of energy measurements.
+5. **[Console streams](Console-Streams)** — `SwoConsoleStream`, `RttConsoleStream`, `VcomConsoleStream`, and `VuartConsoleStream` capture target console output.
 
-All four are importable straight from the flavor-aware top-level package:
+All are importable straight from the flavor-aware top-level package:
 
 ```python
-from pycommander import Commander, Adapter, Target, AemStream
+from pycommander import (
+    Commander, Adapter, Target, AemStream,
+    SwoConsoleStream, RttConsoleStream, VcomConsoleStream, VuartConsoleStream,
+)
 ```
 
 Typed return values live in the `pycommander_core.types` module, and exceptions in `pycommander_core.errors`. See [[Data-Types]] and [[Error-Handling]].
@@ -25,12 +29,13 @@ Typed return values live in the `pycommander_core.types` module, and exceptions 
 | Configure VCOM / supply voltage / read kit info / analyze energy | `Adapter` |
 | Flash, erase, set CTUNE, provision keys, lock/unlock, region config | `Target` |
 | Continuously read current/voltage/power | `AemStream` |
+| Continuously read SWO, RTT, VCOM, or VUART output | The matching console stream class |
 
-The high-level classes are built *on top of* `Commander` — you can always drop down a level when you need an option the helpers don't expose.
+The high-level helpers and streams use Commander internally. For options they do not expose, use the lower-level API or the `pycommander` CLI.
 
 ## Connecting to an adapter
 
-Every entry-point class accepts the same connection parameters. Provide **at most one** of these to select the adapter (passing more than one raises `ValueError`):
+`Commander` and `Adapter` accept these adapter selectors. Provide **at most one** (passing more than one raises `ValueError`):
 
 | Parameter | Selects the adapter by | CLI equivalent |
 | --- | --- | --- |
@@ -39,6 +44,8 @@ Every entry-point class accepts the same connection parameters. Provide **at mos
 | `serial_port` | serial port | `--identifybyserialport` |
 
 If you provide none, Commander uses its default selection (e.g. the only connected adapter).
+
+`AemStream`, `SwoConsoleStream`, `RttConsoleStream`, and `VcomConsoleStream` accept `serial_number` or `ip_address`. `VuartConsoleStream` requires `ip_address`; it does not accept a serial number. See [[Console-Streams]] for the exact constructors. `Target` takes a `Commander` object rather than selecting an adapter itself.
 
 ```python
 from pycommander import Commander
@@ -54,7 +61,7 @@ Pass `target_device` (the part number, e.g. `"EFR32MG24"`) to apply `--device` t
 
 ## Debug interface options
 
-For advanced debug setups, the following optional parameters map directly to Commander's debug options and are applied to the commands that support them:
+For advanced debug setups, `Commander` and `Adapter` accept the following optional parameters. They map directly to Commander's debug options and are applied to commands that support them:
 
 | Parameter | CLI equivalent | Meaning |
 | --- | --- | --- |
@@ -65,7 +72,7 @@ For advanced debug setups, the following optional parameters map directly to Com
 
 ## Logging and the executable path
 
-Two more constructor options are commonly useful:
+Two more `Commander` constructor options are commonly useful:
 
 - **`log_file_path`** — a `pathlib.Path`; when set, every Commander invocation is appended to this file with a timestamp. See [[Logging]].
 - **`executable_path`** — a `pathlib.Path` to a specific Commander executable, bypassing the bundled one. Useful for testing against a particular Commander build.
