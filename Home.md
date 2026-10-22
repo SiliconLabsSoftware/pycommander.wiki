@@ -1,5 +1,7 @@
 # PyCommander Wiki
 
+[[/images/pycommander-logo.png|alt=PyCommander logo]]
+
 **PyCommander** wraps [Simplicity Commander](https://docs.silabs.com/simplicity-commander/latest/simplicity-commander-start/) into a pip-installable Python package. It gives you both a drop-in `pycommander` command-line tool and a native Python API for driving Simplicity Commander from your automation scripts and production-test rigs.
 
 PyCommander can talk to Silicon Labs adapters — the Wireless Starter Kit (WSTK), Wireless Pro Kit (WPK) and the Simplicity Link Debugger — as well as generic J-Link adapters and probes. Silicon Labs adapters unlock extra conveniences (VCOM configuration, supply-voltage control, Advanced Energy Monitor, and more).
