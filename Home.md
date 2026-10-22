@@ -1,5 +1,7 @@
 # PyCommander Wiki
 
+[[/images/pycommander-logo.png|alt=PyCommander logo]]
+
 **PyCommander** wraps [Simplicity Commander](https://docs.silabs.com/simplicity-commander/latest/simplicity-commander-start/) into a pip-installable Python package. It gives you both a drop-in `pycommander` command-line tool and a native Python API for driving Simplicity Commander from your automation scripts and production-test rigs.
 
 PyCommander can talk to Silicon Labs adapters — the Wireless Starter Kit (WSTK), Wireless Pro Kit (WPK) and the Simplicity Link Debugger — as well as generic J-Link adapters and probes. Silicon Labs adapters unlock extra conveniences (VCOM configuration, supply-voltage control, Advanced Energy Monitor, and more).
@@ -28,20 +30,22 @@ adapter.target.flashApplication(filenames=[Path("firmware.hex")])
 | Drive Commander from Python | [[Python-API-Overview]] |
 | Look up a specific Commander command | [[Command-Reference]] |
 | Stream energy measurements | [[AEM-and-Energy-Measurement]] |
+| Capture SWO, RTT, VCOM, or VUART console output | [[Console-Streams]] |
 | Contribute or build from source | [[Contributing-and-Development]] |
 
 ---
 
 ## The Python API at a glance
 
-PyCommander exposes four primary classes. They build on top of each other, from a thin CLI mirror up to task-oriented helpers:
+PyCommander provides a CLI mirror, task-oriented helpers, and live streams:
 
-- **[Commander](Commander-Class)** — a low-level, 1:1 mirror of the Simplicity Commander CLI. Each CLI command suite is a sub-object (`commander.flash`, `commander.device`, …) and every method returns the command output as a `dict`.
+- **[Commander](Commander-Class)** — a low-level wrapper for supported Simplicity Commander commands. Command suites are sub-objects (`commander.flash`, `commander.device`, …), and their methods return command output as a `dict`.
 - **[Adapter](Adapter-Class)** — a high-level interface for *Silicon Labs adapters* (kits/debuggers): adapter info, firmware upgrade, supply voltage, VCOM, and energy analysis.
 - **[Target](Target-Class)** — a high-level interface for the *target device* (the MCU/SoC): flashing, erasing, CTUNE, security, key provisioning, region configuration, and more.
 - **[AemStream](AEM-and-Energy-Measurement)** — a Pythonic, unbounded stream of Advanced Energy Monitor measurements.
+- **[Console streams](Console-Streams)** — `SwoConsoleStream`, `RttConsoleStream`, `VcomConsoleStream`, and `VuartConsoleStream` capture target output as it arrives.
 
-Returned data is exposed through typed dataclasses in [[Data-Types]].
+Structured results from the high-level helpers and AEM stream use the dataclasses in [[Data-Types]]. Console streams yield string chunks.
 
 ---
 

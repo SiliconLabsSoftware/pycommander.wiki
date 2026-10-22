@@ -1,6 +1,6 @@
 # Data Types
 
-The high-level API ([Adapter](Adapter-Class), [Target](Target-Class), [Commander](Commander-Class), [`AemStream`](AEM-and-Energy-Measurement)) returns typed values defined in **`pycommander_core.types`**. Exceptions live in `pycommander_core.errors` (see [[Error-Handling]]).
+The structured results used by [Adapter](Adapter-Class), [Target](Target-Class), and [`AemStream`](AEM-and-Energy-Measurement) are defined in **`pycommander_core.types`**. [Commander](Commander-Class) command methods generally return dictionaries; the [[Console-Streams]] yield string chunks. Exceptions live in `pycommander_core.errors` (see [[Error-Handling]]).
 
 ```python
 from pycommander_core.types import (

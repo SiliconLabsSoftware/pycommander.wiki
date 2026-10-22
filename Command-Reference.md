@@ -49,6 +49,6 @@ if result["success"]:
 
 ## Not exposed here
 
-Interactive CLI suites (`vuart`, `rtt`, `swo`, and the interactive `vcom`/`vuart` sessions) are intentionally not part of the typed API. Use `commander.runCommand(...)` to invoke them directly — see [[Commander-Class]].
+Interactive `vuart`, `rtt`, `swo`, and `vcom` capture commands do not appear as `Commander` methods. Use the read-only [[Console-Streams]] to capture their output from Python. For other raw commands, use `commander.runCommand(...)` — see [[Commander-Class]].
 
 For higher-level, task-oriented wrappers around many of these commands, prefer [[Adapter-Class]] and [[Target-Class]].

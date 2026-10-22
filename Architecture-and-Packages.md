@@ -14,10 +14,10 @@ silabs-pycommander            (meta-package: clean install UX)
 silabs-pycommander-core        (the actual Python framework — no executable)
 ```
 
-- **`pycommander-core`** contains all the real logic: the `CommanderBase` class, the command modules, the high-level `Adapter`/`Target`/`AemStreamBase` classes, the subprocess `Runner`, the typed dataclasses, and the error types. It contains **no** Commander executable and is not usable on its own.
+- **`pycommander-core`** contains all the real logic: the `CommanderBase` class, the command modules, the high-level `Adapter`/`Target`/`AemStreamBase` classes, the console stream bases and output sink, the subprocess `Runner`, the typed dataclasses, and the error types. It contains **no** Commander executable and is not usable on its own.
 - **`pycommander-cli`** and **`pycommander-gui`** are *flavor* packages. Each one:
   - bundles a platform-specific Simplicity Commander archive under an `_archive/` resource directory,
-  - exposes flavor-specific `Commander`, `Adapter`, `Target` and `AemStream` classes that subclass the `*Base` classes from core and hard-wire `cli=True`/`cli=False`,
+  - exposes flavor-specific `Commander`, `Adapter`, `Target`, `AemStream`, and four [[console stream|Console-Streams]] classes that use the matching bundled executable,
   - provides a console entry point (`pycommander-cli` / `pycommander-gui`).
 - **`pycommander`** is a meta-package: it depends on `pycommander-cli` (and on `pycommander-gui` via the `gui` extra) and provides the user-facing `pycommander` command and `import pycommander`.
 
@@ -62,7 +62,8 @@ All hardware/CLI interaction funnels through `pycommander_core.runner.Runner`:
 - **`run(*args, json_format=True)`** runs Commander **synchronously** via `subprocess.run(...)`. When `json_format` is true (the default), `--json` is appended so output can be parsed as JSON. The call uses a timeout (default **300 seconds**, `CommanderBase.default_timeout_s`).
   - A `TimeoutExpired` becomes a Python `TimeoutError`.
   - A non-zero exit becomes a typed exception: return code `-1`/`255` → `PyCommanderInputError`, `-2`/`254` → `PyCommanderRuntimeError`, anything else → `PyCommanderError`. See [[Error-Handling]].
-- **`open(*args)`** starts Commander **asynchronously** (a `subprocess.Popen`) for streaming use cases such as `AemStream`. The runner can then `sendCtrlC`, `terminate`, `kill`, `wait`, and gracefully `close` the process.
+- **`open(*args)`** starts Commander **asynchronously** (a `subprocess.Popen`) for streaming use cases such as `AemStream` and the [[Console-Streams]]. The runner can then `sendCtrlC`, `terminate`, `kill`, `wait`, and gracefully `close` the process. Standard input is disconnected; console streams can send only their constructor's startup `command` option.
+- **Console output.** Each console stream passes a private `--outfile` pipe to Commander so device bytes stay separate from process status on stdout. The sink uses an inherited pipe on POSIX and a local named pipe on Windows. `ConsoleStream` reads device bytes in chunks and raises `RuntimeError` for Commander `ERROR:` status lines.
 - **Logging.** If a `log_file_path` was supplied, every invocation is appended to the log with a timestamp. See [[Logging]].
 - **Windows niceties.** On Windows the runner sets `CREATE_NO_WINDOW`, suppresses the GPF crash dialog, and uses `CREATE_NEW_PROCESS_GROUP` for async processes (so Ctrl-Break can be delivered).
 
@@ -83,11 +84,12 @@ The full surface is documented in the [[Command-Reference]].
 
 ## The high-level layer
 
-On top of the command layer sit the task-oriented classes, which parse Commander's JSON into the typed dataclasses in [[Data-Types]]:
+On top of the command layer sit task-oriented helpers and live streams. The helpers parse Commander's JSON into the typed dataclasses in [[Data-Types]]:
 
 - **`AdapterBase`** → flavor `Adapter` — adapter info, reset, firmware upgrade, supply voltage, VCOM, energy analysis.
 - **`Target`** — target info, flashing, erasing, CTUNE, protection, security, keys, region config, SE firmware.
 - **`AemStreamBase`** → flavor `AemStream` — an iterable, unbounded AEM measurement stream.
+- **`ConsoleStream`** → flavor `SwoConsoleStream`, `RttConsoleStream`, `VcomConsoleStream`, and `VuartConsoleStream` — iterable, read-only target console captures. See [[Console-Streams]].
 
 ## Repository layout
 
@@ -111,6 +113,9 @@ pycommander/
             ├── adapter_base.py     # AdapterBase
             ├── target.py           # Target
             ├── aemstream_base.py   # AemStreamBase
+            ├── consolestream.py    # shared console capture lifecycle
+            ├── consoleoutfile.py   # cross-platform device-output pipe
+            ├── *consolestream_base.py # SWO, RTT, VCOM, VUART options
             ├── runner.py           # subprocess Runner
             ├── types.py            # dataclasses / enums
             ├── errors.py           # exception hierarchy

@@ -130,7 +130,7 @@ The test suites use mock runners/adapters/commanders (see `packages/pycommander-
 
 Three GitHub Actions workflows live in `.github/workflows/`:
 
-- **`unittest-and-coverage.yml`** — runs the test suites and produces a combined coverage report across Linux (x86_64 / aarch64), macOS (arm64) and Windows. Runs on pushes and pull requests targeting `main` or `develop/**`, and can also be triggered manually (`workflow_dispatch`). It downloads the correct Commander archives into the flavor packages before installing and testing. Total coverage is expected to stay in the high 90s.
+- **`unittest-and-coverage.yml`** — runs the test suites and produces a combined coverage report across Linux (x86_64 / aarch64), macOS (arm64) and Windows. Runs on pushes and pull requests targeting `main`, `develop/**`, or `feature/**`, and can also be triggered manually (`workflow_dispatch`). It downloads the correct Commander archives into the flavor packages before installing and testing. Total coverage is expected to stay in the high 90s.
 - **`build-wheels-and-publish.yml`** — builds platform-specific wheels (Linux x86_64/aarch64/aarch32, macOS arm64, Windows) and publishes to PyPI on a `v*.*.*` tag.
 - **`01-CLA-Assistant.yml`** — enforces the Contributor License Agreement on pull requests (see [Contribution workflow](#contribution-workflow) below).
 
@@ -141,6 +141,7 @@ A few patterns to keep in mind when extending the code:
 - **One module per CLI suite** under `pycommander_core/commands/`. Each command class subclasses `BaseCommand`, builds an argument list with the provided helpers (`_get_ranges`, `_get_patches`, `_get_regions`, `_get_tokens`, `_get_include_sections`, …), and returns `self._run(...).output`.
 - **`CommanderBase`** auto-registers every command class from `commands.__all__`, deriving the attribute name from the class name (`FlashCommand` → `commander.flash`). When you add a suite, export it from `commands/__init__.py` and add a type-hint attribute on `CommanderBase`.
 - **High-level helpers** ([[Adapter-Class]], [[Target-Class]], `AemStreamBase`) parse Commander's JSON into the dataclasses in `types.py`. Validate inputs and raise `ValueError`/`FileNotFoundError` early; return `None` for failed look-ups and `bool` for actions.
+- **Console streams** share the lifecycle in `consolestream.py` and the cross-platform output pipe in `consoleoutfile.py`. Each `*consolestream_base.py` adds options for one capture command; matching wrappers in the CLI and GUI packages construct the appropriate `Commander`. See [[Console-Streams]].
 - **All subprocess work** goes through `runner.Runner`, which centralizes timeouts, logging, JSON handling, and the mapping of return codes to [typed exceptions](Error-Handling).
 
 ## Adding a new command
