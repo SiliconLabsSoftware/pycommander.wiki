@@ -16,7 +16,11 @@ Yes — the **SEGGER J-Link drivers**. Simplicity Commander uses them to talk to
 
 ### Does installing PyCommander conflict with an existing Simplicity Commander?
 
-No, it coexists. But note that all Commander instances on a machine **share the same `commander.ini`** configuration file, so a setting like command logging applies to all of them.
+No, it coexists. But note that by default all Commander instances on a machine **share the same** underlying configuration file, so a setting like command logging applies to all of them, when invoking the `pycommander` command from the command line. When using the PyCommander API, however, Commander will be run in a completely stateless mode, bypassing the configuration file entirely. This makes the PyCommander API behave completely independently of the configuration of other Commander instances on the same machine.
+
+### Can I have multiple versions of PyCommander installed simultaneously, using virtual environments?
+
+Yes. PyCommander extracts the included Commander executable only on demand, and different versions of Commander will be extracted to different locations. This means that multiple Commander executables can safely coexist, and the different PyCommander versions will each reference the appropriate version of Commander they were built against.
 
 ### Which Python versions and platforms are supported?
 

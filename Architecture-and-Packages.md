@@ -42,7 +42,7 @@ Pure-Python though it is, each flavor wheel carries a platform-specific Commande
 
 1. It locates the bundled archive (`*.zip` on macOS/Windows, `*.tar.bz` on Linux) inside the flavor package's `_archive/` resources.
 2. It computes a short SHA-256 hash of that archive.
-3. It extracts the archive (once) into a per-user cache directory: `user_cache_dir("pycommander", "silabs") / <archive-hash>`. The hash in the path means a new Commander version lands in a fresh directory and is re-extracted automatically.
+3. It extracts the archive (if not already present) into a per-user cache directory: `user_cache_dir("pycommander", "silabs") / <archive-hash>`. The hash in the path means a new Commander version lands in a fresh directory and is re-extracted automatically. This means that multiple versions of PyCommander, each referencing different Commander versions, can coexist safely on your system.
 4. It returns the path to the platform-specific executable inside that cache.
 
 Extraction is platform-aware: `ditto` on macOS, `tar` on Linux, and PowerShell `Expand-Archive` on Windows. The executable's expected relative path per platform lives in `pycommander_core.paths`:
@@ -64,7 +64,7 @@ All hardware/CLI interaction funnels through `pycommander_core.runner.Runner`:
   - A non-zero exit becomes a typed exception: return code `-1`/`255` → `PyCommanderInputError`, `-2`/`254` → `PyCommanderRuntimeError`, anything else → `PyCommanderError`. See [[Error-Handling]].
 - **`open(*args)`** starts Commander **asynchronously** (a `subprocess.Popen`) for streaming use cases such as `AemStream` and the [[Console-Streams]]. The runner can then `sendCtrlC`, `terminate`, `kill`, `wait`, and gracefully `close` the process. Standard input is disconnected; console streams can send only their constructor's startup `command` option.
 - **Console output.** Each console stream passes a private `--outfile` pipe to Commander so device bytes stay separate from process status on stdout. The sink uses an inherited pipe on POSIX and a local named pipe on Windows. `ConsoleStream` reads device bytes in chunks and raises `RuntimeError` for Commander `ERROR:` status lines.
-- **Logging.** If a `log_file_path` was supplied, every invocation is appended to the log with a timestamp. See [[Logging]].
+- **Logging.** If a `log_file_path` was supplied, every invocation is appended to the log with a timestamp. See [[Logging]]. This logging is separate from Commander's built-in logging.
 - **Windows niceties.** On Windows the runner sets `CREATE_NO_WINDOW`, suppresses the GPF crash dialog, and uses `CREATE_NEW_PROCESS_GROUP` for async processes (so Ctrl-Break can be delivered).
 
 ## The command layer
