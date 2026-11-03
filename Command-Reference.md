@@ -31,6 +31,7 @@ if result["success"]:
 | `flash` | `FlashCommand` | [[Reference-Device-Flash-Memory]] |
 | `verify` | `VerifyCommand` | [[Reference-Device-Flash-Memory]] |
 | `readmem` | `ReadmemCommand` | [[Reference-Device-Flash-Memory]] |
+| `writemem` | `WritememCommand` | [[Reference-Device-Flash-Memory]] |
 | `extflash` | `ExtflashCommand` | [[Reference-Device-Flash-Memory]] |
 | `security` | `SecurityCommand` | [[Reference-Security]] |
 | `tokens` | `TokensCommand` | [[Reference-Tokens-NVM3-LittleFS]] |

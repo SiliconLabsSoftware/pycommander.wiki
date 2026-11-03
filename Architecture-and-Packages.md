@@ -87,7 +87,7 @@ The full surface is documented in the [[Command-Reference]].
 On top of the command layer sit task-oriented helpers and live streams. The helpers parse Commander's JSON into the typed dataclasses in [[Data-Types]]:
 
 - **`AdapterBase`** → flavor `Adapter` — adapter info, reset, firmware upgrade, supply voltage, VCOM, energy analysis.
-- **`Target`** — target info, flashing, erasing, CTUNE, protection, security, keys, region config, SE firmware.
+- **`Target`** — target info, flashing, erasing, reading memory, CTUNE, protection, security, keys, region config, SE firmware.
 - **`AemStreamBase`** → flavor `AemStream` — an iterable, unbounded AEM measurement stream.
 - **`ConsoleStream`** → flavor `SwoConsoleStream`, `RttConsoleStream`, `VcomConsoleStream`, and `VuartConsoleStream` — iterable, read-only target console captures. See [[Console-Streams]].
 

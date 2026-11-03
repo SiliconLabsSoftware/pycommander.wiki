@@ -1,4 +1,4 @@
-# Reference: `device` · `flash` · `verify` · `readmem` · `extflash`
+# Reference: `device` · `flash` · `verify` · `readmem` · `writemem` · `extflash`
 
 Command suites for the target device, flashing, verification, and memory access. All methods return a `dict`. See [[Command-Reference]] for shared conventions (ranges, patches, tokens, `**kwargs`).
 
@@ -80,6 +80,23 @@ Compare device flash with the given files/options.
 
 ### `readmem(outfile=None, ranges=[], regions=[], **kwargs)`
 Read from target memory. `outfile` extension (`.bin`/`.hex`/`.s37`) chooses the format; without it, data is printed. Scope the read with `ranges` and/or `regions` (`@region`).
+
+> [[Target-Class]] `readmem` wraps this and returns the bytes as a `bytearray`.
+
+---
+
+## `commander.writemem` — `WritememCommand`
+
+### `writemem(filename=None, address=None, halt=False, patches=[], binary=False, **kwargs)`
+Write one file, or one or more patches, to target memory. J-Link writes the bytes directly; this is not the flash loader used by `commander.flash`.
+
+| Parameter | Meaning |
+| --- | --- |
+| `filename` | Single file to write. Omit when writing only via `patches` |
+| `address` | Address to write to (not for hex/s37). Required when `binary=True` |
+| `halt` | Leave the target halted after writing |
+| `patches` | `(address, data[, length])` memory patches |
+| `binary` | Treat the file as a flat binary (no s37/hex parsing). Requires `address` |
 
 ---
 

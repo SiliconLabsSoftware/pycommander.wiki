@@ -54,6 +54,7 @@ A `Commander` exposes the following command suites as attributes. Each links to 
 | `commander.flash` | `FlashCommand` | [[Reference-Device-Flash-Memory]] |
 | `commander.verify` | `VerifyCommand` | [[Reference-Device-Flash-Memory]] |
 | `commander.readmem` | `ReadmemCommand` | [[Reference-Device-Flash-Memory]] |
+| `commander.writemem` | `WritememCommand` | [[Reference-Device-Flash-Memory]] |
 | `commander.extflash` | `ExtflashCommand` | [[Reference-Device-Flash-Memory]] |
 | `commander.security` | `SecurityCommand` | [[Reference-Security]] |
 | `commander.tokens` | `TokensCommand` | [[Reference-Tokens-NVM3-LittleFS]] |

@@ -41,7 +41,7 @@ PyCommander provides a CLI mirror, task-oriented helpers, and live streams:
 
 - **[Commander](Commander-Class)** — a low-level wrapper for supported Simplicity Commander commands. Command suites are sub-objects (`commander.flash`, `commander.device`, …), and their methods return command output as a `dict`.
 - **[Adapter](Adapter-Class)** — a high-level interface for *Silicon Labs adapters* (kits/debuggers): adapter info, firmware upgrade, supply voltage, VCOM, and energy analysis.
-- **[Target](Target-Class)** — a high-level interface for the *target device* (the MCU/SoC): flashing, erasing, CTUNE, security, key provisioning, region configuration, and more.
+- **[Target](Target-Class)** — a high-level interface for the *target device* (the MCU/SoC): flashing, erasing, reading memory, CTUNE, security, key provisioning, region configuration, and more.
 - **[AemStream](AEM-and-Energy-Measurement)** — a Pythonic, unbounded stream of Advanced Energy Monitor measurements.
 - **[Console streams](Console-Streams)** — `SwoConsoleStream`, `RttConsoleStream`, `VcomConsoleStream`, and `VuartConsoleStream` capture target output as it arrives.
 

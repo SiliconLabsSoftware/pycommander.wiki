@@ -27,7 +27,7 @@ Typed return values live in the `pycommander_core.types` module, and exceptions 
 | --- | --- |
 | Run an arbitrary CLI command and read its JSON | `Commander` |
 | Configure VCOM / supply voltage / read kit info / analyze energy | `Adapter` |
-| Flash, erase, set CTUNE, provision keys, lock/unlock, region config | `Target` |
+| Flash, erase, read memory, set CTUNE, provision keys, lock/unlock, region config | `Target` |
 | Continuously read current/voltage/power | `AemStream` |
 | Continuously read SWO, RTT, VCOM, or VUART output | The matching console stream class |
 
@@ -114,7 +114,7 @@ for adapter in adapters:
 ## What gets returned
 
 - **`Commander` methods** return a `dict` — the parsed JSON output of the underlying command (typically containing a `success` flag and a `result` object). For non-JSON output, see `runCommand` on the [[Commander-Class]].
-- **`Adapter` / `Target` methods** return typed dataclasses from [[Data-Types]], or simple `bool`/`None` values for actions and look-ups that can fail. By convention, a query that fails returns `None`, and an action returns `True`/`False`.
+- **`Adapter` / `Target` methods** return typed dataclasses from [[Data-Types]], or simple `bool`/`None` values for actions and look-ups that can fail. By convention, a query that fails returns `None`, and an action returns `True`/`False`. `Target.readmem` returns a `bytearray`, or `None` if the read failed.
 
 ## Error handling in one paragraph
 

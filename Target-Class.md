@@ -1,6 +1,6 @@
 # `Target` class
 
-`Target` is a high-level interface for the **target device** — the Silicon Labs MCU/SoC behind the adapter. It works with any supported debug adapter (Silicon Labs or generic J-Link). It covers flashing, erasing, CTUNE, flash protection, security/Secure Engine, key provisioning, and Series 3 code-region configuration.
+`Target` is a high-level interface for the **target device** — the Silicon Labs MCU/SoC behind the adapter. It works with any supported debug adapter (Silicon Labs or generic J-Link). It covers flashing, erasing, reading memory, CTUNE, flash protection, security/Secure Engine, key provisioning, and Series 3 code-region configuration.
 
 ```python
 from pathlib import Path
@@ -24,7 +24,7 @@ Target(part_number: str, commander: CommanderBase)
 
 When you build an [`Adapter`](Adapter-Class) with a `target_device`, a `Target` is created automatically and attached as `adapter.target`.
 
-> **Return conventions.** Look-ups return a typed dataclass (see [[Data-Types]]) or `None` on failure. Actions return `bool`. Methods that take file paths raise `FileNotFoundError` if a file is missing, and some raise `ValueError` for invalid arguments — all *before* Commander is invoked.
+> **Return conventions.** Look-ups return a typed dataclass (see [[Data-Types]]) or `None` on failure. `readmem` returns a `bytearray`, or `None` if the read failed. Actions return `bool`. Methods that take file paths raise `FileNotFoundError` if a file is missing, and some raise `ValueError` for invalid arguments — all *before* Commander is invoked.
 
 > ⚠️ Several security operations write to **OTP memory** or permanently change device lifecycle state. These are flagged below and typically gated behind a `confirm` argument. They cannot be undone.
 
@@ -49,6 +49,21 @@ Mass-erase the device, clearing the main flash.
 Erase selected flash pages.
 - `ranges: list[tuple[int|str, int|str]]` — `(start, end)` ranges; extended to page boundaries.
 - `regions: list[str]` — named memory regions (`@region`).
+
+---
+
+## Reading memory
+
+### `readmem(ranges=[], regions=[]) -> bytearray | None`
+Read memory from the target and return the bytes, or `None` if the read failed. This wraps [`commander.readmem`](Reference-Device-Flash-Memory): the capture is written to a temporary `.bin` file and returned as a `bytearray`.
+- `ranges: list[tuple[int|str, int|str]]` — `(start, end)` ranges to read.
+- `regions: list[str]` — named memory regions (`@region`).
+
+The bytes are Commander's flat `.bin` image: one contiguous span from the lowest address read to the highest. Gaps between ranges are filled with `0xFF`.
+
+```python
+data = target.readmem(ranges=[(0x00000000, 0x00000100)])
+```
 
 ---
 
@@ -243,4 +258,4 @@ Check whether a newer SE firmware is available; returns a [`SeFirmwareInfo`](Dat
 
 - [[Data-Types]] — every dataclass and enum returned above.
 - [[Reference-Security]] — the lower-level `security` command suite these helpers build on.
-- [[Reference-Device-Flash-Memory]] — the `device`, `flash` and `verify` suites.
+- [[Reference-Device-Flash-Memory]] — the `device`, `flash`, `verify`, `readmem`, and `writemem` suites.

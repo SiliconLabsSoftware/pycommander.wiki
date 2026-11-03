@@ -67,7 +67,7 @@ Full details: [[Adapter-Class]].
 
 ### The `Target` class — work with the device
 
-`Target` provides convenience methods for the target device: flashing, erasing, CTUNE, security, key provisioning, and more.
+`Target` provides convenience methods for the target device: flashing, erasing, reading memory, CTUNE, security, key provisioning, and more.
 
 ```python
 from pathlib import Path
@@ -78,6 +78,7 @@ target = Target(part_number="EFR32MG24", commander=commander)
 print(target.info())
 
 target.setCTUNE(value=0xa8)
+data = target.readmem(ranges=[(0x00000000, 0x00000100)])
 target.flashApplication(filenames=[Path("firmware.hex")], masserase=True, verify=True)
 target.enableWriteProtection(ranges=[(0x00000000, 0x00008000), (0x0000A000, 0x0000C000)])
 ```

@@ -24,7 +24,7 @@
 **Command reference**
 - [[Overview|Command-Reference]]
 - [[adapter · aem · vcom · ctune|Reference-Adapter-AEM-VCOM]]
-- [[device · flash · verify · readmem · extflash|Reference-Device-Flash-Memory]]
+- [[device · flash · verify · readmem · writemem · extflash|Reference-Device-Flash-Memory]]
 - [[security|Reference-Security]]
 - [[tokens · nvm3 · littlefs|Reference-Tokens-NVM3-LittleFS]]
 - [[convert · ebl · gbl3 · gbl4 · ota · rps · postbuild|Reference-Image-Files]]
