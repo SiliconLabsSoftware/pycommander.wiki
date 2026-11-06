@@ -1,6 +1,6 @@
 # Console Streams
 
-PyCommander can capture target console output through four iterable Python classes. Import them from `pycommander` to use the installed Commander flavor, or from `pycommander_cli` or `pycommander_gui` to select one explicitly.
+PyCommander can capture target console output through four iterable Python classes. Import them from `pycommander`. They use the CLI executable, regardless of whether the GUI package is installed.
 
 | Class | Commander command | Connection | Output |
 | --- | --- | --- | --- |

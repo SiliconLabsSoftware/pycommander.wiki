@@ -4,7 +4,7 @@
 
 ### Which package should I install?
 
-`pip install "silabs-pycommander"`. That meta-package gives you the `pycommander` command and the CLI flavor of Simplicity Commander. Add the GUI with `pip install "silabs-pycommander[gui]"`. The `-core`, `-cli` and `-gui` packages are building blocks — see [[Installation]].
+`pip install "silabs-pycommander"`. This gives you the `pycommander` command and Python API backed by the CLI executable. Add the GUI executable with `pip install "silabs-pycommander[gui]"` if you want to be able to launch the GUI. See [[Installation]].
 
 ### Do I need to install Simplicity Commander separately?
 
@@ -25,16 +25,6 @@ Yes. PyCommander extracts the included Commander executable only on demand, and 
 ### Which Python versions and platforms are supported?
 
 Python **3.10+**, on macOS (arm64), Windows (x86), and Linux (x86_64 / aarch64 / aarch32).
-
-## CLI vs. GUI vs. API
-
-### `pycommander`, `pycommander-cli`, `pycommander-gui` — what's the difference?
-
-All three forward to Simplicity Commander. `pycommander` uses the GUI flavor if it's installed, otherwise the CLI flavor. `pycommander-cli`/`pycommander-gui` force a specific flavor. `pycommander-gui` (no args) launches the graphical app. See [[Command-Line-Interface]].
-
-### How do I force a specific flavor in Python?
-
-Import from the flavor package directly: `from pycommander_cli import Commander` or `from pycommander_gui import Commander`. The classes are otherwise identical. `from pycommander import Commander` prefers GUI when present.
 
 ## Using the API
 

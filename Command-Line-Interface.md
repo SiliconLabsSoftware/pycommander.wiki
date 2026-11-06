@@ -1,6 +1,6 @@
 # Command-Line Interface
 
-From the terminal, `pycommander` is a razor-thin wrapper around the Simplicity Commander CLI. It behaves **exactly** like the Simplicity Commander CLI — same commands, same options, same output — with a single addition: when `-v` / `--version` is passed, the PyCommander package version is printed *in addition to* the normal Commander version information.
+From the terminal, `pycommander` runs the Simplicity Commander CLI executable for CLI commands and forwards the arguments. If the optional GUI package is installed, no arguments or the `gui` argument will launch the GUI application.
 
 ```bash
 pycommander --help
@@ -24,31 +24,29 @@ pycommander device info --device EFR32MG24 --serialno 440055955
 pycommander flash firmware.hex --device EFR32FG28 --serialno 440055956
 ```
 
-## The three commands
+## Selecting an executable
 
-Depending on what you installed, you get up to three equivalent entry points. They differ only in which Simplicity Commander flavor they run and which package version they report.
+The recommended package installs the `pycommander` command. CLI arguments run the CLI executable; with the `[gui]` extra installed, `pycommander` with no arguments or `pycommander gui` launches the GUI.
 
-| Command | Flavor | Provided by |
-| --- | --- | --- |
-| `pycommander` | GUI if installed, otherwise CLI | `silabs-pycommander` |
-| `pycommander-cli` | CLI | `silabs-pycommander-cli` |
-| `pycommander-gui` | GUI (and can launch the GUI app) | `silabs-pycommander-gui` |
+To invoke either executable directly, bypassing that selection:
 
-You can also invoke the tool as a module:
+Run either executable as a Python module to bypass the `pycommander` command's dispatch:
 
 ```bash
-python3 -m pycommander --version
+python -m pycommander_cli <command> [options]
+python -m pycommander_gui <command> [options]
 ```
 
 ## Launching the graphical Simplicity Commander
 
-If you installed the GUI flavor (`pip install silabs-pycommander[gui]`), launch the graphical application with:
+If you installed the GUI extra (`pip install "silabs-pycommander[gui]"`), you can launch the graphical application with:
 
 ```bash
-pycommander-gui
+pycommander
+pycommander gui
 ```
 
-`pycommander-gui` doubles as both the CLI wrapper and the GUI launcher, mirroring how the standalone Simplicity Commander behaves.
+Alternatively, run `python -m pycommander_gui`. The GUI package is for launching the application only; install `silabs-pycommander` to get access to the Python API.
 
 ## Behavior details
 

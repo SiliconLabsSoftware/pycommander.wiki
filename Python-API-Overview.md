@@ -8,7 +8,7 @@ PyCommander's Python API includes a command layer, task-oriented helpers, and li
 4. **[`AemStream`](AEM-and-Energy-Measurement)** — a Pythonic, unbounded stream of energy measurements.
 5. **[Console streams](Console-Streams)** — `SwoConsoleStream`, `RttConsoleStream`, `VcomConsoleStream`, and `VuartConsoleStream` capture target console output.
 
-All are importable straight from the flavor-aware top-level package:
+All are importable from the recommended top-level package:
 
 ```python
 from pycommander import (
@@ -19,7 +19,7 @@ from pycommander import (
 
 Typed return values live in the `pycommander_core.types` module, and exceptions in `pycommander_core.errors`. See [[Data-Types]] and [[Error-Handling]].
 
-> **Import source.** `from pycommander import ...` resolves to the GUI flavor if installed, otherwise the CLI flavor. You can also import explicitly from `pycommander_cli` or `pycommander_gui`; the classes are identical apart from which Commander executable they run. See [[Architecture-and-Packages]].
+> **Import source.** Use `from pycommander import ...`. The Python API always drives the CLI executable. `pycommander_cli` supplies the API implementation; it is not the preferred public import path. Imports from `pycommander_gui` are deprecated compatibility shims that emit `DeprecationWarning` and will be removed in a future release. See [[Architecture-and-Packages]].
 
 ## Choosing a layer
 
