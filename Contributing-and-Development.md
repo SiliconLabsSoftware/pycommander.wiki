@@ -33,10 +33,10 @@ The key directories of the monorepo are:
 
 ```python
 packages/
-├── pycommander/                       # meta-package (the `pycommander` command)
-├── pycommander-cli/                   # CLI flavor (bundles commander-cli, `pycommander-cli`)
+├── pycommander/                       # recommended install package and `pycommander` command
+├── pycommander-cli/                   # CLI executable and Python API implementation
 │   └── src/pycommander_cli/_archive/  # bundled Commander CLI archive (fetched, not committed)
-├── pycommander-gui/                   # GUI flavor (bundles commander, `pycommander-gui`)
+├── pycommander-gui/                   # GUI executable only
 │   └── src/pycommander_gui/_archive/  # bundled Commander GUI archive (fetched, not committed)
 └── pycommander-core/                  # the framework (all real logic; no executable)
 scripts/
@@ -141,7 +141,7 @@ A few patterns to keep in mind when extending the code:
 - **One module per CLI suite** under `pycommander_core/commands/`. Each command class subclasses `BaseCommand`, builds an argument list with the provided helpers (`_get_ranges`, `_get_patches`, `_get_regions`, `_get_tokens`, `_get_include_sections`, …), and returns `self._run(...).output`.
 - **`CommanderBase`** auto-registers every command class from `commands.__all__`, deriving the attribute name from the class name (`FlashCommand` → `commander.flash`). When you add a suite, export it from `commands/__init__.py` and add a type-hint attribute on `CommanderBase`.
 - **High-level helpers** ([[Adapter-Class]], [[Target-Class]], `AemStreamBase`) parse Commander's JSON into the dataclasses in `types.py`. Validate inputs and raise `ValueError`/`FileNotFoundError` early; return `None` for failed look-ups and `bool` for actions.
-- **Console streams** share the lifecycle in `consolestream.py` and the cross-platform output pipe in `consoleoutfile.py`. Each `*consolestream_base.py` adds options for one capture command; matching wrappers in the CLI and GUI packages construct the appropriate `Commander`. See [[Console-Streams]].
+- **Console streams** share the lifecycle in `consolestream.py` and the cross-platform output pipe in `consoleoutfile.py`. Each `*consolestream_base.py` adds options for one capture command; wrappers in the CLI package construct the API's CLI-backed stream classes. See [[Console-Streams]].
 - **All subprocess work** goes through `runner.Runner`, which centralizes timeouts, logging, JSON handling, and the mapping of return codes to [typed exceptions](Error-Handling).
 
 ## Adding a new command

@@ -5,36 +5,30 @@ PyCommander is a small monorepo of cooperating packages plus a thin runtime that
 ## The package family
 
 ```
-silabs-pycommander            (meta-package: clean install UX)
-├── silabs-pycommander-cli     (CLI flavor;  bundles commander-cli executable)
+silabs-pycommander            (recommended package; command + Python API)
+├── silabs-pycommander-cli     (CLI executable + Python API implementation)
 │   └── silabs-pycommander-core
-└── silabs-pycommander-gui     (GUI flavor;  bundles commander executable)   [extra: gui]
+└── silabs-pycommander-gui     (GUI executable only)   [extra: gui]
     └── silabs-pycommander-core
 
 silabs-pycommander-core        (the actual Python framework — no executable)
 ```
 
 - **`pycommander-core`** contains all the real logic: the `CommanderBase` class, the command modules, the high-level `Adapter`/`Target`/`AemStreamBase` classes, the console stream bases and output sink, the subprocess `Runner`, the typed dataclasses, and the error types. It contains **no** Commander executable and is not usable on its own.
-- **`pycommander-cli`** and **`pycommander-gui`** are *flavor* packages. Each one:
-  - bundles a platform-specific Simplicity Commander archive under an `_archive/` resource directory,
-  - exposes flavor-specific `Commander`, `Adapter`, `Target`, `AemStream`, and four [[console stream|Console-Streams]] classes that use the matching bundled executable,
-  - provides a console entry point (`pycommander-cli` / `pycommander-gui`).
-- **`pycommander`** is a meta-package: it depends on `pycommander-cli` (and on `pycommander-gui` via the `gui` extra) and provides the user-facing `pycommander` command and `import pycommander`.
+- **`pycommander-cli`** supplies the CLI executable and Python API implementation. Run its executable with `python -m pycommander_cli`; it is a dependency of the recommended package.
+- **`pycommander-gui`** supplies the GUI executable only. Run it with `python -m pycommander_gui`. Its old API imports are deprecated compatibility shims and require the CLI package.
+- Both executable packages bundle a platform-specific Commander archive under an `_archive/` resource directory and depend on the shared core.
+- **`pycommander`** is the recommended end-user package. It depends on `pycommander-cli`, provides the `pycommander` command and Python API, and optionally installs the GUI package through the `[gui]` extra.
 
 ### Flavor selection
 
-When you `import pycommander` or run `pycommander`, the GUI flavor is preferred when present:
+The Python API import always resolves to the CLI implementation:
 
 ```python
-try:
-    from pycommander_gui import Commander   # GUI if installed
-    CLI = False
-except ImportError:
-    from pycommander_cli import Commander   # otherwise CLI
-    CLI = True
+from pycommander import Commander
 ```
 
-If neither flavor is installed, importing fails with a helpful message telling you to `pip install silabs-pycommander-cli` or `silabs-pycommander-gui`.
+The `pycommander` command dispatches CLI arguments to the CLI executable. With the GUI package installed, no arguments or the first argument `gui` launch the GUI; other arguments still use the CLI. The GUI package is not part of the Python API path. If the API backend is missing, install `silabs-pycommander`. Avoid direct API imports from `pycommander_cli`; imports from `pycommander_gui` are deprecated and will be removed in a future version.
 
 ## How the bundled executable is found
 
@@ -53,7 +47,7 @@ Extraction is platform-aware: `ditto` on macOS, `tar` on Linux, and PowerShell `
 | macOS | `Commander-cli.app/Contents/MacOS/commander-cli` | `Commander.app/Contents/MacOS/commander` |
 | Linux | `commander-cli/commander-cli` | `commander/commander` |
 
-You can bypass all of this by passing an explicit `executable_path=` to `Commander` (or `PyCommanderCLI`), which is handy for testing against a specific Commander build.
+The Python API uses the bundled CLI executable. You can bypass archive lookup by passing an explicit `executable_path=` to `Commander`, which is handy for testing against a specific Commander build.
 
 ## How commands run
 
@@ -104,9 +98,9 @@ pycommander/
 │   ├── unittest-and-coverage.yml
 │   └── build-wheels-and-publish.yml
 └── packages/
-    ├── pycommander/                # meta-package
-    ├── pycommander-cli/            # CLI flavor (bundles commander-cli)
-    ├── pycommander-gui/            # GUI flavor (bundles commander)
+    ├── pycommander/                # recommended package and `pycommander` command
+    ├── pycommander-cli/            # CLI executable and Python API implementation
+    ├── pycommander-gui/            # GUI executable
     └── pycommander-core/           # the framework
         └── src/pycommander_core/
             ├── commander_base.py   # CommanderBase
