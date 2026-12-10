@@ -92,8 +92,10 @@ Show device information.
 ### `init(..., mbr=None, data=None)`
 Initialize the device using MBR/data files.
 
-### `provision(..., mbr=None, keys=None, data=None, profile=None, listprofiles=False)`
-Provision the device (MBR, keys, data, named `profile`). `listprofiles=True` lists available profiles.
+### `provision(..., mbr=None, keys=None, data=None, profile=None, listprofiles=False, mbrdata=None, efuse=None, efusedata=None, prompt=True, **kwargs)`
+Provision the device (MBR, OTP Efuse, keys, data, named `profile`). `listprofiles=True` lists available profiles.
+
+> **Note:** The `data` keyword is deprecated and should be replaced with `mbrdata`. In Python, replace `data="..."` with `mbrdata="..."`. The deprecated `data=` argument remains supported as an alias and is forwarded as `--mbrdata`, not `--data`. If both file paths are supplied, `mbrdata` takes precedence.
 
 ### `provisionotpkeys(..., symmetrickey=None, publickey=None, prompt=True)`
 Provision OTP keys (symmetric and/or public key).

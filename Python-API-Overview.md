@@ -98,6 +98,47 @@ commander.device.info(serial_number="440055955", target_device="EFR32MG24")
 commander.device.info(serial_number="440055956", target_device="EFR32FG28")
 ```
 
+## Passing arbitrary CLI options
+
+Most `Commander` command methods and `Commander.runCommand()` also forward additional `**kwargs` as CLI options. You can use an option supported by the underlying Commander executable without waiting for a named Python parameter:
+
+```python
+commander.device.info(
+    serial_number="440055955",
+    target_device="EFR32MG24",
+    jlinklog="jlink.log",
+)
+```
+
+The additional `jlinklog` keyword becomes `--jlinklog jlink.log`. These options apply only to the current call; they are not constructor settings or persistent defaults.
+
+### Names and value types
+
+Use the CLI option name without its leading `--`. Names are preserved exactly: `board_id=...` produces `--board_id`, not `--board-id`. For names containing hyphens, use dictionary unpacking such as `**{"some-option": "value"}`.
+
+For keywords not explicitly declared by the method or handled as shared aliases:
+
+- **Boolean `True`** adds only the flag: `verbose=True` → `--verbose`.
+- **Boolean `False` or `None`** omits the option entirely. Neither generates an inverse `--no...` option.
+- **Integers and floats** add a flag and a value converted with `str()`: `count=4` → `--count 4`, `count=0` → `--count 0`, `threshold=1.5` → `--threshold 1.5`. Zero is not treated as boolean `False`. Integers become decimal strings; use `"0x10"` rather than `0x10` if the CLI needs hexadecimal notation, or e.g. `"001000"` if leading zeros are significant.
+- **Strings** are option values: `log="command.log"` → `--log command.log`. `"false"` and `"0"` are literal values, not boolean flags. A value containing spaces stays a single argument; do not include shell quotes inside the Python string.
+- **Other values** are also converted with `str()`: a `Path` becomes a path string, and lists/tuples are not expanded into repeated options. The string `"None"` is still passed as a literal value, unlike `None`.
+
+Argument sanitization trims leading/trailing whitespace from values and removes empty or whitespace-only values. Passing an empty string therefore leaves the flag without a value; it does not omit the option.
+
+### Explicit parameters and shared aliases
+
+Explicitly declared parameters retain their command-specific behavior. For example, `commander.flash.flash(reset=False)` adds `--noreset`, and `commander.mfg917.provision(prompt=False)` adds `--noprompt`; these are not arbitrary boolean keywords.
+
+The shared keywords listed under [Per-call overrides](#per-call-overrides) also keep their existing handling:
+
+- `serial_number`, `ip_address`, `serial_port` → `--serialno`, `--ip`, `--identifybyserialport`.
+- `target_device` → `--device`.
+- `debug_speed`, `debug_tif`, `debug_irpre`, `debug_drpre` → `--speed`, `--tif`, `--irpre`, `--drpre`.
+- These shared values and `devicexml` are omitted when falsy (including `None`, `""`, and numeric `0`); `force` adds `--force` when truthy.
+
+Commander still determines which options and value formats are valid for each command. Unknown keywords are now forwarded instead of silently ignored, so a misspelled keyword can become an invalid CLI option. For repeated options or other argument layouts that keyword arguments cannot express, pass raw arguments to [`runCommand()`](Commander-Class#runcommandargs-json_formatted_outputtrue-kwargs---dict--commanderresult).
+
 ## Working with multiple kits
 
 Create one entry-point object per kit. They are independent:

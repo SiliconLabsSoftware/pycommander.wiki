@@ -112,7 +112,18 @@ print(result.stdout)
 print(result.stderr)
 ```
 
-`**kwargs` accepts the same per-call override keys as command methods (`serial_number`, `target_device`, `force`, `devicexml`, the `debug_*` keys, …).
+`**kwargs` uses the same conversion as command methods: shared aliases such as `serial_number` → `--serialno` and `target_device` → `--device`, plus arbitrary CLI options. For extra keywords, `True` adds a bare flag, `False` and `None` omit the option entirely, and other values become `--name str(value)` (including `0` → `"0"`). See [Passing arbitrary CLI options](Python-API-Overview#passing-arbitrary-cli-options) for the full rules.
+
+`runCommand()` does not automatically add the connection/device/debug values from the `Commander` constructor. Supply those options explicitly for raw calls:
+
+```python
+result = commander.runCommand(
+    "device", "info",
+    serial_number="440055955",
+    target_device="EFR32MG24",
+    jlinklog="jlink.log",
+)
+```
 
 ## Limitations vs. the CLI
 
@@ -120,7 +131,7 @@ Not every CLI command is available as a `Commander` method. Interactive `vcom`, 
 
 Some methods are also **stricter** than their CLI counterparts because there is no interactive session to fall back on. For instance, `aem dump` requires `outfile` and `duration` to be provided. For flexible, open-ended AEM capture, use the [`AemStream`](AEM-and-Energy-Measurement) class instead.
 
-For anything not surfaced by the typed API, fall back to `runCommand(...)`.
+If only an option is missing from a command method's signature, pass it through `**kwargs` using the rules above. For commands not surfaced by the typed API, repeated options, or other raw argument layouts, use `runCommand(...)`.
 
 ## Return-value shape
 

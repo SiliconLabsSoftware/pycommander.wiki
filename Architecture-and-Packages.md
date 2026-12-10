@@ -74,6 +74,8 @@ DeviceCommand   -> commander.device
 
 Each command class subclasses `BaseCommand`, which provides helpers for assembling CLI arguments — connection options (`--serialno`/`--ip`/`--identifybyserialport`), debug options (`--speed`/`--tif`/`--irpre`/`--drpre`), the `--device` option, and value formatters for ranges, patches, regions, tokens and ELF sections. Each public method builds an argument list and calls `self._run(...)`, which returns the parsed-JSON `dict`.
 
+`BaseCommand` and `CommanderBase.runCommand()` share the `_utils.kwargs_to_args()` converter. It handles the named connection/debug/device aliases first, then forwards remaining keywords as CLI options: `True` adds a bare flag, `False` and `None` are omitted, and other values are stringified as `--name value`. Explicit command parameters are still assembled by their command methods. See [Passing arbitrary CLI options](Python-API-Overview#passing-arbitrary-cli-options) for the public behavior.
+
 The full surface is documented in the [[Command-Reference]].
 
 ## The high-level layer

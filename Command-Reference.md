@@ -13,11 +13,11 @@ if result["success"]:
 
 ## Conventions used in this reference
 
-- **Connection / device / debug options** (`serial_number`, `ip_address`, `serial_port`, `target_device`, `debug_*`) can be passed to most methods as `**kwargs` to override the values set on the `Commander`. Additional recognized keys: `force`, `devicexml`. See [[Python-API-Overview]].
+- **Connection / device / debug options** (`serial_number`, `ip_address`, `serial_port`, `target_device`, `debug_*`) can be passed to most methods as `**kwargs` to override the values set on the `Commander`. Additional shared keys: `force`, `devicexml`. See [[Python-API-Overview]].
+- **Additional CLI options** can also be passed as `**kwargs`, using their exact CLI names without `--`. For these extra keywords, `True` adds a bare flag, `False` and `None` omit the option entirely, and other values are stringified as `--name value` (`0` is preserved). Underscores are not converted to hyphens. See [Passing arbitrary CLI options](Python-API-Overview#passing-arbitrary-cli-options) for naming, value types, and the distinction from explicit parameters.
 - **Ranges** are `tuple[int | str, int | str]` → `(start, end)`. Integers are formatted as 8-digit hex (`0xXXXXXXXX`); strings are passed through, so you can use `@region`-style or `start:+length` forms where Commander allows.
 - **Patches** are `tuple[int|str, int|str, int|str|None]` → `(address, data[, length])`.
 - **Tokens** are `tuple[str, str]` → `(TOKEN_NAME, value)`.
-- A leading `--noXxx` flag is emitted when a `bool` parameter that defaults to `True` is set to `False` (e.g. `reset=False` → `--noreset`).
 
 ## Suites by page
 
